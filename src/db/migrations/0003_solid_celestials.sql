@@ -1,0 +1,1 @@
+ALTER TABLE "cirugia" ALTER COLUMN "fecha_cirugia" SET DATA TYPE date;

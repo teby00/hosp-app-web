@@ -1,0 +1,1 @@
+ALTER TABLE "cirugia" ADD COLUMN "turno" integer;

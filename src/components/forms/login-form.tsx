@@ -10,8 +10,7 @@ import {
   Alert,
   Spinner,
 } from "@heroui/react";
-import Logo from "@/../public/logo.png";
-import { login } from "@/modules/auth/actions/login";
+import Logo from "@/../public/logo.avif";
 import { Controller, useForm } from "react-hook-form";
 import Image from "next/image";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -19,6 +18,7 @@ import { loginSchema } from "@/app/login/schema";
 import { z } from "zod";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { login } from "@/app/login/actions";
 
 export function LoginForm() {
   const [error, setError] = useState(false);

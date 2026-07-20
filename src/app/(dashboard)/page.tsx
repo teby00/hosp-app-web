@@ -1,49 +1,38 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Users, ClipboardList, CalendarDays } from "lucide-react";
+import { Users, ClipboardList, Slice } from "lucide-react";
 import { requireSession } from "@/lib/require-session";
+import { Card } from "@heroui/react";
 
 export default async function DashboardPage() {
   await requireSession();
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">Dashboard</h1>
+      <h1 className="text-2xl font-bold">Inicio</h1>
 
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-4 grid-cols-2">
         <Card>
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium">
-              Total Pacientes
-            </CardTitle>
-            <Users className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
+          <Card.Header className="flex flex-row items-center justify-between gap-2">
+            <div className="p-2 bg-accent/20 rounded-2xl">
+              <Users className="size-6 text-accent" />
+            </div>
+            <span>Total de Pacientes</span>
+          </Card.Header>
+          <Card.Content>
             <p className="text-2xl font-bold">22</p>
-          </CardContent>
+          </Card.Content>
         </Card>
 
         <Card>
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium">
-              Total Cirugías
-            </CardTitle>
+          <Card.Header className="flex flex-row items-center justify-between gap-2">
+            <div className="p-2 bg-accent/20 rounded-2xl">
+              <Slice className="size-6 text-accent" />
+            </div>
+            <span>Cirugías programadas</span>
             <ClipboardList className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
+          </Card.Header>
+          <Card.Content>
             <p className="text-2xl font-bold">3</p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium">
-              Cirugías próximas (7 días)
-            </CardTitle>
-            <CalendarDays className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <p className="text-2xl font-bold">6</p>
-          </CardContent>
+          </Card.Content>
         </Card>
       </div>
 

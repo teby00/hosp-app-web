@@ -5,11 +5,7 @@ import type { SyntheticListenerMap } from "@dnd-kit/core/dist/hooks/utilities";
 import { format, getMinutes, isPast } from "date-fns";
 import { useMemo } from "react";
 
-import {
-  type CalendarEvent,
-  getBorderRadiusClasses,
-  getEventColorClasses,
-} from "@/components/index";
+import { type CalendarEvent, getBorderRadiusClasses } from "@/components/index";
 import { cn } from "@/lib/utils";
 import { Chip } from "@heroui/react";
 import { Cirugia } from "@/app/(dashboard)/cirugias/types";
@@ -67,7 +63,6 @@ function EventWrapper({
     <button
       className={cn(
         "flex size-full select-none overflow-hidden px-1 text-left font-medium outline-none backdrop-blur-md transition focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 data-dragging:cursor-grabbing data-past-event:line-through data-dragging:shadow-lg sm:px-2",
-        getEventColorClasses(event.color),
         getBorderRadiusClasses(isFirstDay, isLastDay),
         className,
       )}
@@ -118,14 +113,12 @@ export function EventItem({
   onMouseDown,
   onTouchStart,
 }: EventItemProps) {
-  const eventColor = event.color;
-
   // Use the provided currentTime (for dragging) or the event's actual time
-  const displayStart = useMemo(() => {
+  /*   const displayStart = useMemo(() => {
     return currentTime || new Date(event.start);
   }, [currentTime, event.start]);
-
-  if (view === "month") {
+ */
+  /*   if (view === "month") {
     return (
       <EventWrapper
         className={cn(
@@ -155,7 +148,7 @@ export function EventItem({
         )}
       </EventWrapper>
     );
-  }
+  } */
 
   // Agenda view - kept separate since it's significantly different
   return (

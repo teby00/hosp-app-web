@@ -1,45 +1,9 @@
-import { db } from "@/db";
-import { paciente, cirugia } from "@/db/schema";
-import { count, gte, lte, and } from "drizzle-orm";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Users, ClipboardList, CalendarDays } from "lucide-react";
-import { startOfDay, endOfDay, addDays } from "date-fns";
-import { PatientListPreview } from "./patient-list-preview";
 import { requireSession } from "@/lib/require-session";
-
-async function getDashboardData() {
-  const patientCount = await db.select({ count: count() }).from(paciente);
-  const surgeryCount = await db.select({ count: count() }).from(cirugia);
-
-  const today = new Date();
-  const in7Days = addDays(today, 7);
-  const upcomingSurgeries = await db
-    .select({ count: count() })
-    .from(cirugia)
-    .where(
-      and(
-        gte(cirugia.fechaCirugia, startOfDay(today)),
-        lte(cirugia.fechaCirugia, endOfDay(in7Days)),
-      ),
-    );
-
-  const recentPatients = await db.query.paciente.findMany({
-    limit: 5,
-    orderBy: (p, { desc }) => [desc(p.fechaCreacion)],
-    with: { createdBy: true },
-  });
-
-  return {
-    patientCount: patientCount[0].count,
-    surgeryCount: surgeryCount[0].count,
-    upcomingCount: upcomingSurgeries[0].count,
-    recentPatients,
-  };
-}
 
 export default async function DashboardPage() {
   await requireSession();
-  const data = await getDashboardData();
 
   return (
     <div className="space-y-6">
@@ -54,7 +18,7 @@ export default async function DashboardPage() {
             <Users className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <p className="text-2xl font-bold">{data.patientCount}</p>
+            <p className="text-2xl font-bold">22</p>
           </CardContent>
         </Card>
 
@@ -66,7 +30,7 @@ export default async function DashboardPage() {
             <ClipboardList className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <p className="text-2xl font-bold">{data.surgeryCount}</p>
+            <p className="text-2xl font-bold">3</p>
           </CardContent>
         </Card>
 
@@ -78,12 +42,12 @@ export default async function DashboardPage() {
             <CalendarDays className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <p className="text-2xl font-bold">{data.upcomingCount}</p>
+            <p className="text-2xl font-bold">6</p>
           </CardContent>
         </Card>
       </div>
 
-      <Card>
+      {/*       <Card>
         <CardHeader>
           <CardTitle className="text-lg">
             Últimos pacientes ingresados
@@ -92,7 +56,7 @@ export default async function DashboardPage() {
         <CardContent>
           <PatientListPreview patients={data.recentPatients} />
         </CardContent>
-      </Card>
+      </Card> */}
     </div>
   );
 }

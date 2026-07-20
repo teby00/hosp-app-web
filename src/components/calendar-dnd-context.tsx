@@ -357,6 +357,7 @@ export function CalendarDndProvider({
             >
               <EventItem
                 currentTime={currentTime || undefined}
+                // @ts-expect-error - WIP type mismatch
                 event={activeEvent}
                 isDragging={true}
                 isFirstDay={dragHandlePosition?.data?.isFirstDay !== false}

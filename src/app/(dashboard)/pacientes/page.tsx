@@ -19,7 +19,7 @@ export default async function PacientesPage() {
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold">Pacientes</h1>
         <Suspense>
-          <PatientListClient patients={data} />
+          <PatientListClient />
         </Suspense>
       </div>
       {data.map((p) => (

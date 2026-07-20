@@ -13,10 +13,9 @@ import {
   CalendarDndProvider,
   type CalendarEvent,
   type CalendarView,
-  EventDialog,
   EventGap,
   EventHeight,
-  MonthView,
+  /*   MonthView, */
   WeekCellsHeight,
 } from "@/components/index";
 import { cn } from "@/lib/utils";
@@ -29,7 +28,7 @@ import { formatInTimeZone } from "date-fns-tz";
 export interface EventCalendarProps {
   events?: Cirugia[];
   onEventAdd?: (event: CalendarEvent) => void;
-  onEventUpdate?: (cirugia: Cirugia) => void;
+  onEventUpdate: (cirugia: Cirugia) => void;
   onEventDelete?: (eventId: string) => void;
   className?: string;
   initialView?: CalendarView;
@@ -45,9 +44,6 @@ export function EventCalendar({
 }: EventCalendarProps) {
   const [view, setView] = useState<CalendarView>(initialView);
   const [isEventDialogOpen, setIsEventDialogOpen] = useState(false);
-  const [selectedEvent, setSelectedEvent] = useState<CalendarEvent | null>(
-    null,
-  );
 
   const [isPending, startTransition] = useTransition();
 
@@ -56,7 +52,6 @@ export function EventCalendar({
     history: "push",
     startTransition,
   });
-  console.log(date);
   const hoy = formatInTimeZone(new Date(), "America/Havana", "yyyy-MM-dd");
 
   // Add keyboard shortcuts for view switching
@@ -124,83 +119,6 @@ export function EventCalendar({
     setParams({ date: toDateParam(new Date()) });
   };
 
-  const handleEventCreate = (startTime: Date) => {
-    console.log("Creating new event at:", startTime); // Debug log
-
-    // Snap to 15-minute intervals
-    const minutes = startTime.getMinutes();
-    const remainder = minutes % 15;
-    if (remainder !== 0) {
-      if (remainder < 7.5) {
-        // Round down to nearest 15 min
-        startTime.setMinutes(minutes - remainder);
-      } else {
-        // Round up to nearest 15 min
-        startTime.setMinutes(minutes + (15 - remainder));
-      }
-      startTime.setSeconds(0);
-      startTime.setMilliseconds(0);
-    }
-
-    const newEvent: CalendarEvent = {
-      allDay: false,
-      end: addHoursToDate(startTime, 1),
-      id: "",
-      start: startTime,
-      title: "",
-    };
-    setSelectedEvent(newEvent);
-    setIsEventDialogOpen(true);
-  };
-
-  const handleEventSave = (event: CalendarEvent) => {
-    if (event.id) {
-      onEventUpdate?.(event);
-      // Show toast notification when an event is updated
-      toast(`Event "${event.title}" updated`, {
-        description: format(new Date(event.start), "MMM d, yyyy"),
-        position: "bottom-left",
-      });
-    } else {
-      onEventAdd?.({
-        ...event,
-        id: Math.random().toString(36).substring(2, 11),
-      });
-      // Show toast notification when an event is added
-      toast(`Event "${event.title}" added`, {
-        description: format(new Date(event.start), "MMM d, yyyy"),
-        position: "bottom-left",
-      });
-    }
-    setIsEventDialogOpen(false);
-    setSelectedEvent(null);
-  };
-
-  const handleEventDelete = (eventId: string) => {
-    const deletedEvent = events.find((e) => e.id === eventId);
-    onEventDelete?.(eventId);
-    setIsEventDialogOpen(false);
-    setSelectedEvent(null);
-
-    // Show toast notification when an event is deleted
-    if (deletedEvent) {
-      toast(`Event "${deletedEvent.title}" deleted`, {
-        description: format(new Date(deletedEvent.start), "MMM d, yyyy"),
-        position: "bottom-left",
-      });
-    }
-  };
-
-  const handleEventUpdate = (updatedEvent: CalendarEvent) => {
-    onEventUpdate?.(updatedEvent);
-
-    // Show toast notification when an event is updated via drag and drop
-    toast(`Event "${updatedEvent.title}" moved`, {
-      description: format(new Date(updatedEvent.start), "MMM d, yyyy"),
-      position: "bottom-left",
-    });
-  };
-
   const viewTitle = useMemo(() => {
     if (view === "month") {
       return format(hoy, "MMMM yyyy");
@@ -229,39 +147,39 @@ export function EventCalendar({
         } as React.CSSProperties
       }
     >
-      <CalendarDndProvider onEventUpdate={handleEventUpdate}>
-        <div className={cn("flex items-center justify-between", className)}>
-          <div className="flex items-center gap-1 sm:gap-4">
-            <Button onClick={handleToday} variant="outline">
-              Hoy
+      {/*    <CalendarDndProvider onEventUpdate={handleEventUpdate}> */}
+      <div className={cn("flex items-center justify-between", className)}>
+        <div className="flex items-center gap-1 sm:gap-4">
+          <Button onClick={handleToday} variant="outline">
+            Hoy
+          </Button>
+          <div className="flex items-center">
+            <Button
+              aria-label="Previous"
+              isDisabled={isPending}
+              onClick={handlePrevious}
+              isIconOnly
+              variant="ghost"
+              size="sm"
+            >
+              <ChevronLeftIcon aria-hidden="true" size={16} />
             </Button>
-            <div className="flex items-center">
-              <Button
-                aria-label="Previous"
-                isDisabled={isPending}
-                onClick={handlePrevious}
-                isIconOnly
-                variant="ghost"
-                size="sm"
-              >
-                <ChevronLeftIcon aria-hidden="true" size={16} />
-              </Button>
-              <Button
-                aria-label="Next"
-                isDisabled={isPending}
-                onClick={handleNext}
-                isIconOnly
-                variant="ghost"
-                size="sm"
-              >
-                <ChevronRightIcon aria-hidden="true" size={16} />
-              </Button>
-            </div>
-            <h2 className="font-semibold text-sm sm:text-lg md:text-xl">
-              {viewTitle}
-            </h2>
+            <Button
+              aria-label="Next"
+              isDisabled={isPending}
+              onClick={handleNext}
+              isIconOnly
+              variant="ghost"
+              size="sm"
+            >
+              <ChevronRightIcon aria-hidden="true" size={16} />
+            </Button>
           </div>
-          {/*  <Select placeholder="">
+          <h2 className="font-semibold text-sm sm:text-lg md:text-xl">
+            {viewTitle}
+          </h2>
+        </div>
+        {/*  <Select placeholder="">
             <Select.Trigger>
               <Select.Value />
               <Select.Indicator />
@@ -279,10 +197,10 @@ export function EventCalendar({
               </ListBox>
             </Select.Popover>
           </Select> */}
-        </div>
+      </div>
 
-        <div className="flex flex-1 flex-col">
-          {/* {type === "mes" && (
+      <div className="flex flex-1 flex-col">
+        {/* {type === "mes" && (
             <MonthView
               currentDate={hoy}
               events={events}
@@ -290,26 +208,15 @@ export function EventCalendar({
               onEventSelect={handleEventSelect}
             />
           )} */}
-          {type === "agenda" && (
-            <AgendaView
-              currentDate={hoy}
-              events={events}
-              onEventSelect={onEventUpdate}
-            />
-          )}
-        </div>
-
-        <EventDialog
-          event={selectedEvent}
-          isOpen={isEventDialogOpen}
-          onClose={() => {
-            setIsEventDialogOpen(false);
-            setSelectedEvent(null);
-          }}
-          onDelete={handleEventDelete}
-          onSave={handleEventSave}
-        />
-      </CalendarDndProvider>
+        {type === "agenda" && (
+          <AgendaView
+            currentDate={hoy}
+            events={events}
+            onEventSelect={onEventUpdate}
+          />
+        )}
+      </div>
+      {/*  </CalendarDndProvider> */}
     </div>
   );
 }

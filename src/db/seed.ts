@@ -1,6 +1,6 @@
 import { auth } from "@/lib/auth";
 import { db } from "./index";
-import { paciente, cirugia } from "./schema";
+import { paciente } from "./schema";
 
 async function main() {
   console.log("Seeding database...");
@@ -45,30 +45,6 @@ async function main() {
       },
     ])
     .returning();
-
-  await db.insert(cirugia).values([
-    {
-      pacienteId: pacientes[0].id,
-      fechaCirugia: new Date(Date.now() + 2 * 24 * 60 * 60 * 1000),
-      tipo: "Osteosíntesis con placa y tornillos",
-      notas: "Cirugía programada, requiere ayuno de 8 horas",
-      usuarioId: res.user.id,
-    },
-    {
-      pacienteId: pacientes[1].id,
-      fechaCirugia: new Date(Date.now() + 5 * 60 * 60 * 1000),
-      tipo: "Artroplastia de cadera",
-      notas: "Paciente con dolor agudo, prioridad alta",
-      usuarioId: res.user.id,
-    },
-    {
-      pacienteId: pacientes[2].id,
-      fechaCirugia: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000),
-      tipo: "Reparación quirúrgica de tendón",
-      notas: "Cirugía electiva",
-      usuarioId: res.user.id,
-    },
-  ]);
 
   console.log("Seed complete!");
   process.exit(0);

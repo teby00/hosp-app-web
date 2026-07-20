@@ -1,12 +1,12 @@
 import { format, isSameDay } from "date-fns";
 
-import type { CalendarEvent, EventColor } from "@/components/event-calendar";
+/* import type { CalendarEvent, EventColor } from "@/components/event-calendar"; */
 import { Cirugia } from "@/app/(dashboard)/cirugias/types";
 
 /**
  * Get CSS classes for event colors
  */
-export function getEventColorClasses(color?: EventColor | string): string {
+/* export function getEventColorClasses(color?: EventColor | string): string {
   const eventColor = color || "sky";
 
   switch (eventColor) {
@@ -25,7 +25,7 @@ export function getEventColorClasses(color?: EventColor | string): string {
     default:
       return "bg-sky-200/50 hover:bg-sky-200/40 text-sky-950/80 dark:bg-sky-400/25 dark:hover:bg-sky-400/20 dark:text-sky-200 shadow-sky-700/8";
   }
-}
+} */
 
 /**
  * Get CSS classes for border radius based on event position in multi-day events
@@ -49,16 +49,16 @@ export function getBorderRadiusClasses(
 /**
  * Check if an event is a multi-day event
  */
-export function isMultiDayEvent(event: CalendarEvent): boolean {
+/* export function isMultiDayEvent(event: CalendarEvent): boolean {
   const eventStart = new Date(event.start);
   const eventEnd = new Date(event.end);
   return event.allDay || eventStart.getDate() !== eventEnd.getDate();
-}
+} */
 
 /**
  * Filter events for a specific day
  */
-export function getEventsForDay(
+/* export function getEventsForDay(
   events: CalendarEvent[],
   day: Date,
 ): CalendarEvent[] {
@@ -68,12 +68,12 @@ export function getEventsForDay(
       return isSameDay(day, eventStart);
     })
     .sort((a, b) => new Date(a.start).getTime() - new Date(b.start).getTime());
-}
+} */
 
 /**
  * Sort events with multi-day events first, then by start time
  */
-export function sortEvents(events: CalendarEvent[]): CalendarEvent[] {
+/* export function sortEvents(events: CalendarEvent[]): CalendarEvent[] {
   return [...events].sort((a, b) => {
     const aIsMultiDay = isMultiDayEvent(a);
     const bIsMultiDay = isMultiDayEvent(b);
@@ -83,12 +83,12 @@ export function sortEvents(events: CalendarEvent[]): CalendarEvent[] {
 
     return new Date(a.start).getTime() - new Date(b.start).getTime();
   });
-}
+} */
 
 /**
  * Get multi-day events that span across a specific day (but don't start on that day)
  */
-export function getSpanningEventsForDay(
+/* export function getSpanningEventsForDay(
   events: CalendarEvent[],
   day: Date,
 ): CalendarEvent[] {
@@ -104,12 +104,12 @@ export function getSpanningEventsForDay(
       (isSameDay(day, eventEnd) || (day > eventStart && day < eventEnd))
     );
   });
-}
+} */
 
 /**
  * Get all events visible on a specific day (starting, ending, or spanning)
  */
-export function getAllEventsForDay(
+/* export function getAllEventsForDay(
   events: CalendarEvent[],
   day: Date,
 ): CalendarEvent[] {
@@ -122,7 +122,7 @@ export function getAllEventsForDay(
       (day > eventStart && day < eventEnd)
     );
   });
-}
+} */
 
 /**
  * Get all events for a day (for agenda view)

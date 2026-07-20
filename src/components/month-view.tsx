@@ -1,4 +1,4 @@
-"use client";
+/* "use client";
 
 import {
   addDays,
@@ -279,3 +279,4 @@ export function MonthView({
     </div>
   );
 }
+ */

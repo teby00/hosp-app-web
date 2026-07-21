@@ -4,6 +4,7 @@ import { cirugiaSchema } from "@/components/forms/schemas/cirugia-schema";
 import { db } from "@/db";
 import { cirugia, paciente } from "@/db/schema";
 import { auth } from "@/lib/auth";
+import { formatInTimeZone } from "date-fns-tz";
 import { eq, isNull } from "drizzle-orm";
 import { updateTag } from "next/cache";
 import { headers } from "next/headers";
@@ -48,6 +49,12 @@ export async function addCirugia(data: z.output<typeof cirugiaSchema>) {
       usuarioId: session.user.id,
     });
     updateTag("cirugias");
+
+    const hoy = formatInTimeZone(new Date(), "America/Havana", "yyyy-MM-dd");
+    if (data.fechaCirugia === hoy) {
+      updateTag("cirugias-programadas");
+    }
+
     return { data: "Cirugia agregada exitosamente", error: null };
   } catch (e) {
     console.error(e);
@@ -66,6 +73,12 @@ export async function updateCirugia(
     if (!session?.user?.isAdmin) {
       throw new Error("No tienes permiso para realizar esta accion");
     }
+
+    const [cirugiaExistente] = await db
+      .select({ fechaCirugia: cirugia.fechaCirugia })
+      .from(cirugia)
+      .where(eq(cirugia.id, id));
+
     await db
       .update(cirugia)
       .set({
@@ -78,6 +91,14 @@ export async function updateCirugia(
       .where(eq(cirugia.id, id));
 
     updateTag("cirugias");
+
+    const hoy = formatInTimeZone(new Date(), "America/Havana", "yyyy-MM-dd");
+    const eraHoy = cirugiaExistente?.fechaCirugia === hoy;
+    const esHoy = data.fechaCirugia === hoy;
+    if (eraHoy || esHoy) {
+      updateTag("cirugias-programadas");
+    }
+
     return { data: "Cirugia actualizada exitosamente", error: null };
   } catch (e) {
     console.error(e);

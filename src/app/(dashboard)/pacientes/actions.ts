@@ -24,6 +24,8 @@ export async function addPaciente(data: z.output<typeof pacientSchema>) {
         : undefined,
     });
     updateTag("pacientes");
+    updateTag("total-pacientes");
+    updateTag("ultimos-ingresos");
     return {
       data: "Paciente agregado exitosamente.",
       error: null,

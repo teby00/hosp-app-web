@@ -91,6 +91,7 @@ export async function updateCirugia(
       .where(eq(cirugia.id, id));
 
     updateTag("cirugias");
+    updateTag("pacientes");
 
     const hoy = formatInTimeZone(new Date(), "America/Havana", "yyyy-MM-dd");
     const eraHoy = cirugiaExistente?.fechaCirugia === hoy;

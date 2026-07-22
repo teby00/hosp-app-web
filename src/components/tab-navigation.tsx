@@ -18,19 +18,24 @@ export function TabNavigation() {
     <div
       className={`fixed bottom-0 z-50 w-full bg-white px-4 py-2 shadow-sm grid grid-cols-4 text-center border-t`}
     >
-      {tabs.map((tab) => (
-        <Link
-          key={tab.href}
-          href={tab.href}
-          className={cn(
-            "text-xs font-medium flex flex-col items-center justify-center",
-            pathname === tab.href && "text-accent",
-          )}
-        >
-          {tab.icon}
-          {tab.label}
-        </Link>
-      ))}
+      {tabs.map((tab) => {
+        const isActive =
+          tab.href === "/" ? pathname === "/" : pathname.startsWith(tab.href);
+
+        return (
+          <Link
+            key={tab.href}
+            href={tab.href}
+            className={cn(
+              "text-xs font-medium flex flex-col items-center justify-center",
+              isActive && "text-accent",
+            )}
+          >
+            {tab.icon}
+            {tab.label}
+          </Link>
+        );
+      })}
     </div>
   );
 }

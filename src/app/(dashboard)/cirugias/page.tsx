@@ -6,7 +6,7 @@ import { searchParamsCache } from "./searchParams";
 export default async function CirugiasPage({
   searchParams,
 }: PageProps<"/cirugias">) {
-  await requireSession();
+  const session = await requireSession();
   const { date, type } = await searchParamsCache.parse(searchParams);
   const { data, error } = await getCirugias(date, type);
 
@@ -14,7 +14,7 @@ export default async function CirugiasPage({
   return (
     <div className="space-y-4 grid grid-cols-2 items-center">
       <h1 className="text-2xl font-bold">Cirugías</h1>
-      <ClientCirugias cirugias={data} />
+      <ClientCirugias cirugias={data} isAdmin={session.user.isAdmin} />
     </div>
   );
 }

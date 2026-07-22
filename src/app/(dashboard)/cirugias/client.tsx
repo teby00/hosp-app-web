@@ -8,7 +8,13 @@ import { useEffect, useState, useTransition } from "react";
 import { CirugiaForm } from "@/components/forms/cirugia-form";
 import { getPacientesIngresados } from "./actions";
 
-export function ClientCirugias({ cirugias }: { cirugias: Cirugia[] }) {
+export function ClientCirugias({
+  cirugias,
+  isAdmin,
+}: {
+  cirugias: Cirugia[];
+  isAdmin: boolean;
+}) {
   const isMobile = useMediaQuery("(max-width: 640px)");
   const [selected, setSelected] = useState<Cirugia | null>(null);
   const [open, setOpen] = useState(false);
@@ -44,13 +50,17 @@ export function ClientCirugias({ cirugias }: { cirugias: Cirugia[] }) {
 
   return (
     <>
-      <Button
-        onClick={handleCreate}
-        className="ml-auto max-sm:px-2.5 max-sm:aspect-square"
-      >
-        <Plus />
-        <span className="max-md:sr-only max-md:px-">Agregar cirugía</span>
-      </Button>
+      {isAdmin ? (
+        <Button
+          onClick={handleCreate}
+          className="ml-auto max-sm:px-2.5 max-sm:aspect-square"
+        >
+          <Plus />
+          <span className="max-md:sr-only max-md:px-">Agregar cirugía</span>
+        </Button>
+      ) : (
+        <div />
+      )}
       <Drawer isOpen={open} onOpenChange={handleOpenChange}>
         <Drawer.Backdrop>
           <Drawer.Content placement={isMobile ? "bottom" : "right"}>

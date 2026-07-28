@@ -15,7 +15,16 @@ export async function getPacientesIngresados() {
     const session = await auth.api.getSession({
       headers: await headers(),
     });
-    if (!session?.user?.isAdmin) {
+    const { success: canCreateCirugia } = await auth.api.userHasPermission({
+      body: {
+        userId: session?.user.id,
+        permissions: {
+          cirugia: ["create"],
+          paciente: ["read"],
+        },
+      },
+    });
+    if (!canCreateCirugia) {
       throw new Error("No tienes permisos para acceder a esta página");
     }
     const res = await db
@@ -38,7 +47,18 @@ export async function addCirugia(data: z.output<typeof cirugiaSchema>) {
     const session = await auth.api.getSession({
       headers: await headers(),
     });
-    if (!session?.user?.isAdmin) {
+    if (!session?.user) {
+      throw new Error("No tienes permisos para realizar esta accion");
+    }
+    const { success: canCreateCirugia } = await auth.api.userHasPermission({
+      body: {
+        userId: session?.user.id,
+        permissions: {
+          cirugia: ["create"],
+        },
+      },
+    });
+    if (!canCreateCirugia) {
       throw new Error("No tienes permiso para realizar esta accion");
     }
     await db.insert(cirugia).values({
@@ -70,7 +90,18 @@ export async function updateCirugia(
     const session = await auth.api.getSession({
       headers: await headers(),
     });
-    if (!session?.user?.isAdmin) {
+    if (!session?.user) {
+      throw new Error("No tienes permisos para realizar esta accion");
+    }
+    const { success: canUpdateCirugia } = await auth.api.userHasPermission({
+      body: {
+        userId: session?.user.id,
+        permissions: {
+          cirugia: ["update"],
+        },
+      },
+    });
+    if (!canUpdateCirugia) {
       throw new Error("No tienes permiso para realizar esta accion");
     }
 

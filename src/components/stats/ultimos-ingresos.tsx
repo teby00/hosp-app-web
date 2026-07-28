@@ -26,12 +26,12 @@ export async function UltimosIngresos() {
   if (data.length === 0) {
     return (
       <Surface className="rounded-3xl p-4 flex flex-col items-center justify-center">
-        <CircleCheck className="size-8" />
+        <CircleCheck className="size-8 text-accent" />
         <Typography type="body-sm" className="mt-2">
           Sin nuevos ingresos
         </Typography>
         <Typography type="body-xs" color="muted">
-          Cuando existan nuevos ingresos, aparecerá aquí
+          Cuando existan nuevos ingresos, aparecerán aquí
         </Typography>
       </Surface>
     );

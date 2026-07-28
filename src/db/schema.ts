@@ -14,15 +14,18 @@ import { relations, sql } from "drizzle-orm";
 export const user = pgTable("user", {
   id: text("id").primaryKey(),
   name: text("name").notNull(),
+  username: varchar("username", { length: 255 }).unique().notNull(),
+  displayUsername: text("display_username"),
   email: text("email").notNull().unique(),
   emailVerified: boolean("email_verified").notNull(),
   image: text("image"),
   createdAt: timestamp("created_at").notNull(),
   updatedAt: timestamp("updated_at").notNull(),
-  role: text("role", { enum: ["medico", "tecnico", "enfermero"] })
-    .notNull()
-    .default("medico"),
-  isAdmin: boolean("is_admin").notNull().default(false),
+  deletedAt: timestamp("deleted_at"),
+  role: text("role").notNull().default("medico"),
+  banned: boolean("banned"),
+  banReason: text("ban_reason"),
+  banExpires: timestamp("ban_expires", { precision: 6, withTimezone: true }),
 });
 
 export const session = pgTable("session", {
@@ -36,6 +39,7 @@ export const session = pgTable("session", {
   userId: text("user_id")
     .notNull()
     .references(() => user.id, { onDelete: "cascade" }),
+  impersonatedBy: text("impersonated_by"),
 });
 
 export const account = pgTable("account", {

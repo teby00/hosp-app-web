@@ -10,10 +10,10 @@ import { getPacientesIngresados } from "./actions";
 
 export function ClientCirugias({
   cirugias,
-  isAdmin,
+  canCreateCirugia,
 }: {
   cirugias: Cirugia[];
-  isAdmin: boolean;
+  canCreateCirugia: boolean;
 }) {
   const isMobile = useMediaQuery("(max-width: 640px)");
   const [selected, setSelected] = useState<Cirugia | null>(null);
@@ -50,7 +50,7 @@ export function ClientCirugias({
 
   return (
     <>
-      {isAdmin ? (
+      {canCreateCirugia ? (
         <Button
           onClick={handleCreate}
           className="ml-auto max-sm:px-2.5 max-sm:aspect-square"

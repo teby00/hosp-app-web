@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { HomeIcon, Slice, User2, Users2 } from "lucide-react";
+import { Cog, HomeIcon, Slice, Users2 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -9,7 +9,7 @@ const tabs = [
   { label: "Inicio", href: "/", icon: <HomeIcon /> },
   { label: "Pacientes", href: "/pacientes", icon: <Users2 /> },
   { label: "Cirugias", href: "/cirugias", icon: <Slice /> },
-  { label: "Perfil", href: "/perfil", icon: <User2 /> },
+  { label: "Ajustes", href: "/ajustes", icon: <Cog /> },
 ];
 
 export function TabNavigation() {

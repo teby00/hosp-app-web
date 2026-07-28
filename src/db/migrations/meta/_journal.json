@@ -29,6 +29,34 @@
       "when": 1784349296840,
       "tag": "0003_solid_celestials",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1785116101965,
+      "tag": "0004_glossy_ghost_rider",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1785124004189,
+      "tag": "0005_clumsy_jackpot",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1785127031781,
+      "tag": "0006_bored_speedball",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1785194622970,
+      "tag": "0007_slim_eternals",
+      "breakpoints": true
     }
   ]
 }

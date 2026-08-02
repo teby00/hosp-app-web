@@ -2,8 +2,7 @@ import { betterAuth } from "better-auth";
 import { username, admin } from "better-auth/plugins";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { db } from "@/db";
-import { ac, medico } from "./permissions";
-import { adminAc } from "better-auth/plugins/admin/access";
+import { ac, medico, admin as adminRole } from "./permissions";
 
 export const auth = betterAuth({
   database: drizzleAdapter(db, {
@@ -18,7 +17,7 @@ export const auth = betterAuth({
     admin({
       defaultRole: "medico",
       ac,
-      roles: { medico, admin: adminAc },
+      roles: { medico, admin: adminRole },
     }),
   ],
   user: {

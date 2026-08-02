@@ -9,6 +9,12 @@ export const statement = {
 
 export const ac = createAccessControl(statement);
 
+export const admin = ac.newRole({
+  ...adminAc.statements,
+  paciente: ["create", "read", "update", "delete"],
+  cirugia: ["create", "read", "update", "delete"],
+});
+
 export const medico = ac.newRole({
   paciente: ["create", "read", "update"],
   cirugia: ["read"],

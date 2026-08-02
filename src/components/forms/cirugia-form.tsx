@@ -47,8 +47,6 @@ export function CirugiaForm({
     resolver: zodResolver(cirugiaSchema),
   });
 
-  console.log(cirugia);
-
   const onSubmit = async (dataForm: z.output<typeof cirugiaSchema>) => {
     setLoading(true);
 

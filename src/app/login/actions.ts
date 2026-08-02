@@ -19,7 +19,7 @@ async function setAuthCookies(setCookieHeader: string | null) {
 
 export async function login(data: z.output<typeof loginSchema>) {
   try {
-    const result = await auth.api.signInEmail({
+    const result = await auth.api.signInUsername({
       body: data,
       headers: await headers(),
       returnHeaders: true,

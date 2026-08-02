@@ -26,7 +26,7 @@ export function LoginForm() {
   const router = useRouter();
   const form = useForm({
     defaultValues: {
-      email: "",
+      username: "",
       password: "",
     },
     resolver: zodResolver(loginSchema),
@@ -75,23 +75,21 @@ export function LoginForm() {
       <Card.Content>
         <Form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
           <Controller
-            name="email"
+            name="username"
             control={form.control}
             render={({ field, formState }) => (
-              <TextField fullWidth isInvalid={!!formState.errors.email}>
-                <Label htmlFor="email">Correo electrónico</Label>
+              <TextField fullWidth isInvalid={!!formState.errors.username}>
+                <Label htmlFor="username">Usuario</Label>
                 <Input
-                  id="email"
+                  id="username"
                   value={field.value}
                   onChange={field.onChange}
                   onBlur={field.onBlur}
                   disabled={loading}
-                  type="email"
-                  autoComplete="email"
-                  placeholder="correo@ejemplo.com"
+                  autoComplete="username"
                 />
-                {formState.errors.email && (
-                  <FieldError>{formState.errors.email.message}</FieldError>
+                {formState.errors.username && (
+                  <FieldError>{formState.errors.username.message}</FieldError>
                 )}
               </TextField>
             )}

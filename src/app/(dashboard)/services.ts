@@ -2,14 +2,17 @@ import { db } from "@/db";
 import { cirugia, paciente } from "@/db/schema";
 import { subDays } from "date-fns";
 import { formatInTimeZone, fromZonedTime } from "date-fns-tz";
-import { desc, eq, gte } from "drizzle-orm";
+import { desc, eq, gte, isNull } from "drizzle-orm";
 import { cacheTag } from "next/cache";
 
 export async function getTotalPacientes() {
   "use cache";
   cacheTag("total-pacientes");
   try {
-    const pacientesIngresados = await db.$count(paciente);
+    const pacientesIngresados = await db.$count(
+      paciente,
+      isNull(paciente.fechaEliminacion),
+    );
     return {
       data: pacientesIngresados,
       error: null,

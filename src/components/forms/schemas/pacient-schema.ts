@@ -9,4 +9,6 @@ export const pacientSchema = z.object({
     .string()
     .regex(/^\d{4}-\d{2}-\d{2}$/, "Fecha inválida")
     .optional(),
+  ubicacion: z.string().optional(),
+  notas: z.string().optional(),
 });

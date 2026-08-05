@@ -11,6 +11,7 @@ import {
   Spinner,
   TextField,
   toast,
+  TextArea,
 } from "@heroui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
@@ -104,6 +105,49 @@ export function PatientForm({ setOpen }: { setOpen: (open: boolean) => void }) {
           </TextField>
         )}
       />
+
+      <Controller
+        name="ubicacion"
+        control={form.control}
+        render={({ field, formState }) => (
+          <TextField fullWidth isInvalid={!!formState.errors.ubicacion}>
+            <Label htmlFor="ubicacion">Ubicación</Label>
+            <Input
+              id="ubicacion"
+              value={field.value}
+              onChange={field.onChange}
+              onBlur={field.onBlur}
+              disabled={loading}
+              variant="secondary"
+            />
+            {formState.errors.ubicacion && (
+              <FieldError>{formState.errors.ubicacion.message}</FieldError>
+            )}
+          </TextField>
+        )}
+      />
+
+      <Controller
+        name="notas"
+        control={form.control}
+        render={({ field, formState }) => (
+          <TextField fullWidth isInvalid={!!formState.errors.notas}>
+            <Label htmlFor="notas">Notas</Label>
+            <TextArea
+              id="notas"
+              value={field.value}
+              onChange={field.onChange}
+              onBlur={field.onBlur}
+              disabled={loading}
+              variant="secondary"
+            />
+            {formState.errors.notas && (
+              <FieldError>{formState.errors.notas.message}</FieldError>
+            )}
+          </TextField>
+        )}
+      />
+
       <Controller
         name="fechaNacimiento"
         control={form.control}

@@ -1,7 +1,7 @@
 "use client";
 
 import { Button, Dropdown, Key, Label, toast } from "@heroui/react";
-import { Bird, EllipsisVertical } from "lucide-react";
+import { Bird, EllipsisVertical, Pencil } from "lucide-react";
 import { altaPaciente } from "./actions";
 import { useRouter } from "next/navigation";
 
@@ -33,6 +33,10 @@ export default function PacienteDetailClient({ id }: { id: string }) {
       </Button>
       <Dropdown.Popover>
         <Dropdown.Menu onAction={handleAction}>
+          <Dropdown.Item id="editar">
+            <Pencil className="size-4 shrink-0 text-muted" />
+            <Label>Editar</Label>
+          </Dropdown.Item>
           <Dropdown.Item id="alta">
             <Bird className="size-4 shrink-0 text-muted" />
             <Label>Alta</Label>

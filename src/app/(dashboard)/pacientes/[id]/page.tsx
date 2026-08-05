@@ -1,9 +1,9 @@
 import { requireSession } from "@/lib/require-session";
 import { getPacienteById } from "./services";
-import { Button, Typography } from "@heroui/react";
+import { Button, Separator, Typography } from "@heroui/react";
 import PacienteDetailClient from "./client";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, MessageSquarePlus } from "lucide-react";
 
 export default async function PacienteDetail({
   params,
@@ -21,14 +21,20 @@ export default async function PacienteDetail({
             <ArrowLeft className="size-4" />
           </Button>
         </Link>
-        <PacienteDetailClient id={id} />
+        <div className="flex gap-2">
+          <Button variant="outline" isIconOnly>
+            <MessageSquarePlus className="size-4" />
+          </Button>
+          <PacienteDetailClient id={id} />
+        </div>
       </div>
       <div>
         <Typography type="h2">{data?.nombre}</Typography>
-        <Typography type="h4">{data?.impresionDiagnostica}</Typography>
+        <Typography type="h4">ID: {data?.impresionDiagnostica}</Typography>
         <Typography type="body-sm" color="muted">
           {data?.historiaClinica}
         </Typography>
+        <Separator className="my-4" />
         <Typography type="body-sm" color="muted">
           Ubicación: {data?.ubicacion}
         </Typography>

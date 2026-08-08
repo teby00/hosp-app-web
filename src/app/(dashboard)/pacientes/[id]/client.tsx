@@ -1,6 +1,16 @@
 "use client";
 
-import { Button, Drawer, Dropdown, Key, Label, toast } from "@heroui/react";
+import {
+  Button,
+  Drawer,
+  Dropdown,
+  Key,
+  Label,
+  Spinner,
+  toast,
+  Typography,
+  WarningIcon,
+} from "@heroui/react";
 import {
   Bird,
   EllipsisVertical,
@@ -9,16 +19,21 @@ import {
 } from "lucide-react";
 import { altaPaciente } from "./actions";
 import { useRouter } from "next/navigation";
-import { useReducer } from "react";
+import { useReducer, useState } from "react";
 import { PatientForm } from "@/components/forms/patient-form";
 import { PacienteConProximaCirugia } from "./services";
 import { NewNoteForm } from "@/components/forms/new-note-form";
 
-type DrawerState = { mode: "closed" } | { mode: "edit" } | { mode: "note" };
+type DrawerState =
+  | { mode: "closed" }
+  | { mode: "edit" }
+  | { mode: "note" }
+  | { mode: "alta" };
 
 type DrawerAction =
   | { type: "OPEN_EDIT" }
   | { type: "OPEN_NOTE" }
+  | { type: "OPEN_ALTA" }
   | { type: "CLOSE" };
 
 function drawerReducer(state: DrawerState, action: DrawerAction): DrawerState {
@@ -29,6 +44,8 @@ function drawerReducer(state: DrawerState, action: DrawerAction): DrawerState {
       return { mode: "note" };
     case "CLOSE":
       return { mode: "closed" };
+    case "OPEN_ALTA":
+      return { mode: "alta" };
   }
 }
 
@@ -40,28 +57,14 @@ export default function PacienteDetailClient({
   const [drawerState, dispatch] = useReducer(drawerReducer, {
     mode: "closed",
   });
-  const router = useRouter();
+
   const handleAction = async (action: Key) => {
     if (action === "editar") {
       dispatch({ type: "OPEN_EDIT" });
       return;
     }
     if (action === "alta") {
-      const promise = altaPaciente(paciente.id).then(({ data, error }) => {
-        if (error) throw new Error(error);
-        return data;
-      });
-
-      try {
-        await toast.promise(promise, {
-          loading: "Cargando...",
-          success: "Paciente dado de alta exitosamente",
-          error: "Error al dar de alta el paciente",
-        });
-        router.push("/pacientes");
-      } catch (e) {
-        console.error(e);
-      }
+      dispatch({ type: "OPEN_ALTA" });
     }
   };
   return (
@@ -117,11 +120,66 @@ export default function PacienteDetailClient({
                     nota={paciente.notas}
                   />
                 )}
+
+                {drawerState.mode === "alta" && (
+                  <AltaConfirm
+                    onClose={() => dispatch({ type: "CLOSE" })}
+                    id={paciente.id}
+                  />
+                )}
               </Drawer.Body>
             </Drawer.Dialog>
           </Drawer.Content>
         </Drawer.Backdrop>
       </Drawer>
     </>
+  );
+}
+
+function AltaConfirm({ id, onClose }: { id: string; onClose: () => void }) {
+  const [loading, setLoading] = useState(false);
+  const router = useRouter();
+  const handleDelete = async () => {
+    setLoading(true);
+    try {
+      const { error } = await altaPaciente(id);
+      if (error) {
+        toast.danger(error);
+        return;
+      } else {
+        toast.success("Paciente dado de alta exitosamente");
+      }
+      onClose();
+      router.push("/pacientes");
+    } finally {
+      setLoading(false);
+    }
+  };
+  return (
+    <div className="flex flex-col justify-center items-center mt-6">
+      <div className="bg-warning-soft p-4 rounded-full">
+        <WarningIcon className="size-16 text-warning" />
+      </div>
+      <Typography type="h4">Dar de alta paciente</Typography>
+      <p>¿Seguro que desea dar de alta a este paciente?</p>
+      <div className="flex w-full gap-2 mt-10">
+        <Button className="w-full" variant="outline" onClick={onClose}>
+          Cancelar
+        </Button>
+        <Button
+          className="w-full bg-warning hover:bg-warning-hover focus:bg-warning-focus"
+          isDisabled={loading}
+          isPending={loading}
+          onClick={handleDelete}
+        >
+          {({ isPending }) => (
+            <>
+              {isPending && <Spinner color="current" size="sm" />}
+              <span>{isPending ? "Dando de alta..." : "Alta"}</span>
+            </>
+          )}
+        </Button>
+      </div>
+    </div>
   );
 }

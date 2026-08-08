@@ -3,7 +3,7 @@ import { getPacienteById } from "./services";
 import { Button, Separator, Typography } from "@heroui/react";
 import PacienteDetailClient from "./client";
 import Link from "next/link";
-import { ArrowLeft, MessageSquarePlus } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
 export default async function PacienteDetail({
   params,
@@ -12,7 +12,7 @@ export default async function PacienteDetail({
   const id = (await params).id;
   const { data, error } = await getPacienteById(id);
 
-  if (error) return null;
+  if (error || !data) return <p>Error para obtener el paciente.</p>;
   return (
     <div className="space-y-4">
       <div className="flex justify-between">
@@ -22,10 +22,7 @@ export default async function PacienteDetail({
           </Button>
         </Link>
         <div className="flex gap-2">
-          <Button variant="outline" isIconOnly>
-            <MessageSquarePlus className="size-4" />
-          </Button>
-          <PacienteDetailClient id={id} />
+          <PacienteDetailClient paciente={data} />
         </div>
       </div>
       <div>

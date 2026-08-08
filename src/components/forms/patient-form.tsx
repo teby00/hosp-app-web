@@ -20,13 +20,23 @@ import { z } from "zod";
 import { pacientSchema } from "./schemas/pacient-schema";
 import { parseDate, type CalendarDate } from "@internationalized/date";
 import { addPaciente } from "@/app/(dashboard)/pacientes/actions";
+import { PacienteConProximaCirugia } from "@/app/(dashboard)/pacientes/[id]/services";
+import { editarPaciente } from "@/app/(dashboard)/pacientes/[id]/actions";
 
-export function PatientForm({ setOpen }: { setOpen: (open: boolean) => void }) {
+export function PatientForm({
+  setOpen,
+  paciente,
+}: {
+  setOpen: (open: boolean) => void;
+  paciente?: PacienteConProximaCirugia;
+}) {
   const [loading, setLoading] = useState(false);
   const form = useForm({
     defaultValues: {
-      nombre: "",
-      impresionDiagnostica: "",
+      nombre: paciente?.nombre ?? "",
+      impresionDiagnostica: paciente?.impresionDiagnostica ?? "",
+      ubicacion: paciente?.ubicacion ?? undefined,
+      notas: paciente?.notas ?? undefined,
     },
     resolver: zodResolver(pacientSchema),
   });
@@ -34,10 +44,15 @@ export function PatientForm({ setOpen }: { setOpen: (open: boolean) => void }) {
   const onSubmit = async (dataForm: z.output<typeof pacientSchema>) => {
     setLoading(true);
 
-    const promise = addPaciente(dataForm).then((res) => {
-      if (res && res.error) throw new Error(res.error);
-      return res?.data ?? "Paciente agregado exitosamente.";
-    });
+    const promise = paciente
+      ? editarPaciente(paciente.id, dataForm).then((res) => {
+          if (res && res.error) throw new Error(res.error);
+          return res?.data ?? "Paciente agregado exitosamente.";
+        })
+      : addPaciente(dataForm).then((res) => {
+          if (res && res.error) throw new Error(res.error);
+          return res?.data ?? "Paciente agregado exitosamente.";
+        });
 
     try {
       await toast.promise(promise, {

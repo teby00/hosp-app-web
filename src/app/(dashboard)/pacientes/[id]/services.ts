@@ -38,9 +38,18 @@ export async function getPacienteById(id: string) {
         ),
       )
       .where(eq(paciente.id, id));
+
     return { data: res, error: null };
   } catch (e) {
     console.error(e);
     return { data: null, error: "Error al obtener el paciente" };
   }
 }
+
+export type ResultadoGetPacienteById = Awaited<
+  ReturnType<typeof getPacienteById>
+>;
+
+export type PacienteConProximaCirugia = NonNullable<
+  ResultadoGetPacienteById["data"]
+>;

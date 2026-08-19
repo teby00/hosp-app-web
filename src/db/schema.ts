@@ -74,7 +74,7 @@ export const paciente = pgTable(
   {
     id: uuid("id").defaultRandom().primaryKey(),
     nombre: varchar("nombre", { length: 100 }).notNull(),
-    fechaNacimiento: date("fecha_nacimiento", { mode: "date" }),
+    edad: integer("edad"),
     direccion: varchar("direccion", { length: 300 }),
     ubicacion: varchar("ubicacion", { length: 30 }),
     historiaClinica: varchar("historia_clinica", { length: 5 }),
@@ -100,6 +100,7 @@ export const paciente = pgTable(
       "historia_clinica_format",
       sql`${table.historiaClinica} ~ '^[0-9]{5}$'`,
     ),
+    check("edad_valida", sql`${table.edad} >= 0 AND ${table.edad} <= 120`),
   ],
 );
 

@@ -1,9 +1,6 @@
 "use client";
 import {
   Button,
-  DatePicker,
-  DateField,
-  Calendar,
   FieldError,
   Form,
   Input,
@@ -18,7 +15,6 @@ import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { z } from "zod";
 import { pacientSchema } from "./schemas/pacient-schema";
-import { parseDate, type CalendarDate } from "@internationalized/date";
 import { addPaciente } from "@/app/(dashboard)/pacientes/actions";
 import { PacienteConProximaCirugia } from "@/app/(dashboard)/pacientes/[id]/services";
 import { editarPaciente } from "@/app/(dashboard)/pacientes/[id]/actions";
@@ -37,6 +33,8 @@ export function PatientForm({
       impresionDiagnostica: paciente?.impresionDiagnostica ?? "",
       ubicacion: paciente?.ubicacion ?? undefined,
       notas: paciente?.notas ?? undefined,
+      edad: paciente?.edad ?? undefined,
+      historiaClinica: paciente?.historiaClinica ?? undefined,
     },
     resolver: zodResolver(pacientSchema),
   });
@@ -164,61 +162,49 @@ export function PatientForm({
       />
 
       <Controller
-        name="fechaNacimiento"
+        name="edad"
         control={form.control}
         render={({ field, formState }) => (
-          <DatePicker
-            className="w-full"
-            name="fechaCirugia"
-            value={field.value ? parseDate(field.value) : null}
-            onChange={(dateValue: CalendarDate | null) =>
-              field.onChange(dateValue ? dateValue.toString() : undefined)
-            }
-            onBlur={field.onBlur}
-            isDisabled={loading}
-          >
-            <Label>Fecha de nacimiento</Label>
-            <DateField.Group fullWidth variant="secondary">
-              {formState.errors.fechaNacimiento && (
-                <FieldError>
-                  {formState.errors.fechaNacimiento.message}
-                </FieldError>
-              )}
-              <DateField.Input>
-                {(segment) => <DateField.Segment segment={segment} />}
-              </DateField.Input>
-              <DateField.Suffix>
-                <DatePicker.Trigger>
-                  <DatePicker.TriggerIndicator />
-                </DatePicker.Trigger>
-              </DateField.Suffix>
-            </DateField.Group>
-            <DatePicker.Popover>
-              <Calendar aria-label="Event date">
-                <Calendar.Header>
-                  <Calendar.YearPickerTrigger>
-                    <Calendar.YearPickerTriggerHeading />
-                    <Calendar.YearPickerTriggerIndicator />
-                  </Calendar.YearPickerTrigger>
-                  <Calendar.NavButton slot="previous" />
-                  <Calendar.NavButton slot="next" />
-                </Calendar.Header>
-                <Calendar.Grid>
-                  <Calendar.GridHeader>
-                    {(day) => <Calendar.HeaderCell>{day}</Calendar.HeaderCell>}
-                  </Calendar.GridHeader>
-                  <Calendar.GridBody>
-                    {(date) => <Calendar.Cell date={date} />}
-                  </Calendar.GridBody>
-                </Calendar.Grid>
-                <Calendar.YearPickerGrid>
-                  <Calendar.YearPickerGridBody>
-                    {({ year }) => <Calendar.YearPickerCell year={year} />}
-                  </Calendar.YearPickerGridBody>
-                </Calendar.YearPickerGrid>
-              </Calendar>
-            </DatePicker.Popover>
-          </DatePicker>
+          <TextField fullWidth isInvalid={!!formState.errors.edad}>
+            <Label htmlFor="edad">Edad</Label>
+            <Input
+              id="edad"
+              value={field.value}
+              onChange={(e) => {
+                const raw = e.target.value;
+                field.onChange(raw === "" ? undefined : Number(raw));
+              }}
+              onBlur={field.onBlur}
+              disabled={loading}
+              variant="secondary"
+            />
+            {formState.errors.edad && (
+              <FieldError>{formState.errors.edad.message}</FieldError>
+            )}
+          </TextField>
+        )}
+      />
+
+      <Controller
+        name="historiaClinica"
+        control={form.control}
+        render={({ field, formState }) => (
+          <TextField fullWidth isInvalid={!!formState.errors.historiaClinica}>
+            <Label htmlFor="historiaClinica">Historia clínica</Label>
+            <Input
+              id="historiaClinica"
+              value={field.value}
+              onChange={field.onChange}
+              onBlur={field.onBlur}
+              disabled={loading}
+              variant="secondary"
+            />
+            {formState.errors.historiaClinica && (
+              <FieldError>
+                {formState.errors.historiaClinica.message}
+              </FieldError>
+            )}
+          </TextField>
         )}
       />
 

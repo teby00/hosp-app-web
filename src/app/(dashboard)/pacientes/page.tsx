@@ -29,10 +29,11 @@ export default async function PacientesPage() {
         <Link href={`/pacientes/${p.id}`} key={p.id}>
           <Frame>
             <FramePanel>
-              <Chip color="accent" className="-ml-1 mb-1">
-                <Dot className="size-4" />
-                <Chip.Label>{p.notas}</Chip.Label>
-              </Chip>
+              {p.notas && (
+                <Chip color="accent" className="-ml-1 mb-1">
+                  <Chip.Label>{p.notas}</Chip.Label>
+                </Chip>
+              )}
               <p>{p.impresionDiagnostica}</p>
               <p className="text-xs text-muted">{p.nombre}</p>
             </FramePanel>

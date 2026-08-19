@@ -19,9 +19,6 @@ export async function addPaciente(data: z.output<typeof pacientSchema>) {
     await db.insert(paciente).values({
       ...data,
       usuarioId: session?.user.id,
-      fechaNacimiento: data.fechaNacimiento
-        ? new Date(data.fechaNacimiento)
-        : undefined,
     });
     updateTag("pacientes");
     updateTag("total-pacientes");

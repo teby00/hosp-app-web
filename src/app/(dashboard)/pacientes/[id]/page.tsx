@@ -29,7 +29,7 @@ export default async function PacienteDetail({
         <Typography type="h2">{data?.nombre}</Typography>
         <Typography type="h4">ID: {data?.impresionDiagnostica}</Typography>
         <Typography type="body-sm" color="muted">
-          {data?.historiaClinica}
+          HC: {data?.historiaClinica}
         </Typography>
         <Separator className="my-4" />
         <Typography type="body-sm" color="muted">

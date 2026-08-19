@@ -57,6 +57,13 @@
       "when": 1785194622970,
       "tag": "0007_slim_eternals",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1787098724583,
+      "tag": "0008_mute_daredevil",
+      "breakpoints": true
     }
   ]
 }

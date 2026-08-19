@@ -42,9 +42,6 @@ export async function editarPaciente(
       .update(paciente)
       .set({
         ...parsed.data,
-        fechaNacimiento: parsed.data.fechaNacimiento
-          ? new Date(parsed.data.fechaNacimiento)
-          : undefined,
       })
       .where(eq(paciente.id, id));
 

@@ -27,6 +27,7 @@ export async function getPacienteById(id: string) {
         impresionDiagnostica: paciente.impresionDiagnostica,
         historiaClinica: paciente.historiaClinica,
         notas: paciente.notas,
+        edad: paciente.edad,
         fechaCirugia: proximaCirugia.fechaCirugia,
       })
       .from(paciente)

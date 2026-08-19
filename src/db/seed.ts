@@ -18,7 +18,6 @@ async function main() {
     .values([
       {
         nombre: "Juan Pérez",
-        fechaNacimiento: new Date("1978-03-14"),
         direccion: "Av. Siempre Viva 123",
         historiaClinica: "04521",
         impresionDiagnostica: "Fractura de tibia y peroné derecho",
@@ -27,7 +26,6 @@ async function main() {
       },
       {
         nombre: "María López",
-        fechaNacimiento: new Date("1991-07-22"),
         direccion: "Calle Falsa 456",
         historiaClinica: "00932",
         impresionDiagnostica: "Fractura de cadera izquierda",
@@ -36,7 +34,6 @@ async function main() {
       },
       {
         nombre: "Carlos Sánchez",
-        fechaNacimiento: new Date("1959-11-05"),
         direccion: "Av. Central 789",
         historiaClinica: "17640",
         impresionDiagnostica: "Ruptura de tendón de Aquiles",
